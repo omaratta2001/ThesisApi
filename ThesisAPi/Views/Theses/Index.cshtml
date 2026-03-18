@@ -1,0 +1,71 @@
+﻿@model IEnumerable<ThesisAPi.Models.Thesis>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ResearcherName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ThesisType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Department)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Specialization)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegistrationDepartmentDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegistrationUniversityDate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ResearcherName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ThesisType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Department)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Specialization)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RegistrationDepartmentDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RegistrationUniversityDate)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ThesisId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ThesisId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ThesisId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
